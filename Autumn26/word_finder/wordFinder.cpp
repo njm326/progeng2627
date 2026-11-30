@@ -41,7 +41,8 @@ void findWord(std::vector<char>& charVector, std::string word, std::vector<int>&
                 }
             }
             //Looks to the left/up after checking there is enough space
-            else if(k+1 >= word.size() ) {
+            //#This is outside the exact spec so it is commented out
+            /*else if(k+1 >= word.size() ) {
                 found = true;
                 for (int j = 0; j < word.size(); j++)
                 {
@@ -50,7 +51,7 @@ void findWord(std::vector<char>& charVector, std::string word, std::vector<int>&
                         found = false;
                     }
                 }  
-            }
+            }*/
         }
     }
 }
@@ -122,47 +123,80 @@ void find_words(
 
 int main(){
 
-    std::vector<std::string> grid = {
+    std::vector<std::vector<std::string>> grids = {{
         "xappleg",
         "dzeazkg",
         "zwazzbx",
         "dxnqzoy",
         "qyueytp",
         "pythtyg"
+    },
+    {
+        "boonseg",
+        "asveghe",
+        "cshesve",
+        "onhdgad",
+        "nnevers",
+        "singles"
+    }
     };
 
-    std::vector<std::string> words = {"peanut", "bot", "mango", "apple", "cinnamon"};
-    std::vector<std::string> solution;
-    std::vector<std::string> not_found;
+    std::vector<std::vector<std::string>> wordsS = {
+        {"peanut", "bot", "mango", "apple", "cinnamon"},
+        {"boons", "bacon", "single", "never", "height", "beans"}
+    };
 
-    find_words(grid, words, solution, not_found); 
-
-    std::vector<std::string> expected_solution = {
+    std::vector<std::vector<std::string>> expected_solutions = {
+        {
         "#apple#",
         "##e####",
         "##a##b#",
         "##n##o#",
         "##u##t#",
         "##t####"
+        },
+        {
+        "boons##",
+        "a######",
+        "c######",
+        "o######",
+        "nnever#",
+        "single#"
+        }
     };
 
-    std::vector<std::string> expected_not_found = {"mango", "cinnamon"};
+    std::vector<std::vector<std::string>> expected_not_founds = {
+        {"mango", "cinnamon"},
+        {"height", "beans"}
+    };
 
-    if( (solution == expected_solution) && (not_found == expected_not_found) ){
-        std::cout << "test passed" << std::endl;
-    }
-    else{
-        std::cout << "test failed" << std::endl;
-    }
+    std::vector<std::string> solution;
+    std::vector<std::string> not_found;
+    for (int i = 0; i < grids.size(); i++)
+    {
+        std::vector<std::string> grid = grids[i];
+        std::vector<std::string> words = wordsS[i];
+        solution.clear();
+        not_found.clear();
+        std::vector<std::string> expected_solution = expected_solutions[i];
+        std::vector<std::string> expected_not_found = expected_not_founds[i];
+        find_words(grid, words, solution, not_found); 
+        if( (solution == expected_solution) && (not_found == expected_not_found) ){
+            std::cout << "test passed" << std::endl;
+        }
+        else{
+            std::cout << "test failed" << std::endl;
+        }
 
-    std::cout << "solution:" << std::endl;
-    for(int i = 0; i < solution.size(); i++){
-        std::cout << solution[i] << std::endl;
-    }
+        std::cout << "solution:" << std::endl;
+        for(int i = 0; i < solution.size(); i++){
+            std::cout << solution[i] << std::endl;
+        }
 
-    std::cout << "not found:" << std::endl;
-    for(int i = 0; i < not_found.size(); i++){
-        std::cout << not_found[i] << std::endl;
+        std::cout << "not found:" << std::endl;
+        for(int i = 0; i < not_found.size(); i++){
+            std::cout << not_found[i] << std::endl;
+        }
     }
 
 }
